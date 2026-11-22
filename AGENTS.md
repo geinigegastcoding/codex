@@ -5,6 +5,7 @@
 
 ## General Rules
 
+- **Finish the requested work**: Keep working until the user's entire request is finished and verified. Never stop at a partial result or hand work back unfinished unless the user has explicitly granted permission to stop. If blocked, resolve the blocker where possible and continue independent work; if the blocker requires the user, explain it and ask for the necessary input or explicit permission to stop.
 - **No unsolicited mock-ups**: Never offer or create mock-ups, visual companions, wireframes, or design-only prototypes unless the user explicitly asks for them. When the user asks to build or improve something, work directly in the real project.
 - **Think before coding**: No silent assumptions. State assumptions explicitly, surface trade-offs, ask before guessing, and push back if a simpler approach exists.
 - **Simplicity first**: Write the minimum code required to solve the problem. Do not add speculative features or build abstractions for single-use code. If a senior engineer would call it overcomplicated, simplify it.

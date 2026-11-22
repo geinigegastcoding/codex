@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.apk
+melo_*.html
+melo_*.png
+screenshot*.png
+screen_debug.png

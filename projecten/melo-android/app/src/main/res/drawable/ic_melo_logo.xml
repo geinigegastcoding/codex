@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Dark slate background -->
+    <path
+        android:fillColor="#0D0D14"
+        android:pathData="M0,0h108v108h-108z"/>
+    <!-- Glowing violet circle badge -->
+    <path
+        android:fillColor="#1B172E"
+        android:pathData="M54,16 A38,38 0 1,0 54,92 A38,38 0 1,0 54,16 Z"/>
+    <!-- Stylized Sound Waves / Melo Logo 'M' in Electric Violet -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M32,46h6v16h-6z M42,34h6v40h-6z M52,26h6v56h-6z M62,38h6v32h-6z M72,48h6v12h-6z"/>
+    <!-- Spotify Green accent dot -->
+    <path
+        android:fillColor="#1DB954"
+        android:pathData="M78,28 A4,4 0 1,0 78,36 A4,4 0 1,0 78,28 Z"/>
+</vector>
