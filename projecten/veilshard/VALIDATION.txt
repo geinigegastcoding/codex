@@ -1,0 +1,37 @@
+VEILSHARD VALIDATION — 1 NOVEMBER 2026
+
+DELIVERABLE
+
+dist/Veilshard-dev.apk
+Size: 19,428,667 bytes
+SHA-256: 677321AA0CF7992D15B404CBF98886DB400323AC8057807631B11DA3E877B4BC
+Package: com.veilshard.game, version 0.1.0, minSdk 23, targetSdk 36.
+This is a debug-signed development APK, not a Play release. Google's test ad IDs are embedded and the Play public key is empty. No production purchase can be made in this build.
+
+BUILD AND PACKAGE
+
+- assembleDebug succeeded using the already-cached Gradle and Android dependencies with --offline. No large downloads were made.
+- apksigner verified the APK using v1 and v2 signing schemes. It also reported that several META-INF metadata entries are not protected by v1 signing. The APK is v2 signed; API 23's v1-only behavior and the warnings should be reviewed before release.
+- An earlier APK was installed from dist/ on the emulator, launched offline, and preserved the existing fight state across the app update. The final APK was rebuilt and signature-checked after a small guardian-art crop adjustment; that last visual adjustment was not rerun on the emulator, which was stopped at the user's request.
+- The release-configuration check intentionally failed with default test AdMob IDs and no Play public key, as intended. No release artifact was published.
+- The merged manifest includes permissions introduced by the Google ads/billing libraries, including Internet and advertising-related permissions. Review the final merged manifest and SDK data practices for Play's Data safety declarations.
+
+GAME RULES
+
+- tests/run-rules.ps1 passed. It checks that unavailable actions do not consume a turn; guard can prevent a defeat from a telegraphed hit; the three disciplines produce distinct combat outcomes; defeat retains progression; guardians and relic choices work; the four guardians announce different move patterns; and fully allocated talents do not accumulate unspendable points.
+- Deterministic host-side simulations completed the 24-hunt story with each discipline: Rip 116 moves, Hex 126 moves, Ward 173 moves. The scripted strategies had zero defeats in these runs. This does not establish that the difficulty, variety or fun are right for human players.
+
+ANDROID EMULATOR
+
+- Android API 37 emulator, emulator-5554, headless. Wi-Fi and mobile data were disabled; Android reported no active default network.
+- tests/emulator_campaign.py played an earlier candidate through all 24 story hunts and the ending via actual on-screen taps: 116 moves, level 10, zero defeats. It used the Rip discipline and made scripted tactical decisions. The game rules in the final APK are unchanged from that run; subsequent changes addressed oversized-save recovery and guardian-art cropping.
+- A forced stop and relaunch during a fight preserved the full saved state. An earlier candidate was also updated in place without changing the saved fight.
+- On a later candidate using the same save code as the final APK, corrupting the primary save recovered the previous valid copy with a visible warning. An oversized corrupt primary also recovered and allowed the next action to save. Corrupting both copies showed a warning without overwriting either damaged file. The emulator's test data was restored afterwards. tests/emulator_recovery.py performs these injections only when explicitly requested on an emulator.
+- The 1080x2400 layout and an overridden 720x1280 layout were visually inspected; a combat tap at the smaller size advanced the correct action. All four guardian screens were inspected with staged test saves; a further small crop refinement was made after those screenshots and has not been visually verified. Screenshots are in validation/screenshots/.
+- Android's accessibility hierarchy exposed named combat controls and a readable status node. A real TalkBack session and other accessibility services were not manually tested. The custom-drawn interface does not follow the system font-size setting.
+- The unconfigured purchase button reported unavailable and the sound-effects preference persisted. Original WAV files were checked for valid nonempty data; the headless emulator was not used to judge audible quality.
+- After intentional corrupt-save tests were separated from the log, the clean gameplay log showed no fatal, save, artwork or audio-loading errors.
+
+STILL REQUIRED BEFORE RELEASE
+
+Independent human playtesting, difficulty and retention feedback, real-device performance and accessibility checks, and real Google Play / AdMob / consent testing remain outstanding. In particular, purchase success, pending payments, restoration on another device, acknowledgement, refund handling, actual consent forms, privacy choices, ad delivery and frequency were not verified against configured accounts. See RELEASE.txt for the account, signing, pricing, privacy and testing work. The no-backend purchase verification and refund/account-change limitations are described there.

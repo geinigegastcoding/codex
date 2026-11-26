@@ -1,0 +1,81 @@
+WICK & WAY
+
+Run
+---
+Open this directory in Android Studio, or use Java 17, the Android SDK,
+and the Gradle wrapper:
+
+  .\gradlew.bat assembleDebug
+
+Run the deterministic gameplay checks and route simulations with:
+
+  .\test-game.ps1
+
+Add -IncludeHumanish to also run the deterministic imperfect-player tuning
+simulation. This is a model of a simple heuristic, not a substitute for
+observing human players.
+
+With Android Studio installed, tools\visual-review\render.ps1 renders the
+actual game drawing methods with Android's Layoutlib/Skia for an additional
+visual check. It is not a substitute for device or emulator testing.
+
+The installable development APK is at app\build\outputs\apk\debug\
+app-debug.apk. The debug build uses Google's public test AdMob app and
+interstitial IDs; it does not produce real ad revenue. Its game, saves,
+and progression work without an internet connection. Ads, consent, and
+Google Play purchase operations need their respective services.
+Android's optional device backup can save game progress when the player has
+enabled it; it is not needed to play. No game-operated server is required.
+An interstitial can appear only after every fifth completed delivery, with
+at least three minutes between ads; a missing ad never delays the game.
+
+Game
+----
+Swipe or tap an adjacent tile to move. Tap your own tile to wait. Match
+the number on each shadow to its red destination tile. Collect at
+least two letters to unlock the door; the third letter is optional. A
+third letter and a flawless delivery each earn an extra village light. Each route
+has three hearts and one flare. The flare freezes all shadows for three
+moves; frozen shadows are safe to pass through. A route is saved after
+every action, so it is safe to leave and continue later.
+The village artwork changes as restored lights reach 6 and then 20.
+From delivery 5, a clock-marked slow shadow joins: it moves every other
+action. For its first three deliveries, it begins asleep for three actions.
+After a loss, Try Again repeats the same route; New Route reshuffles it.
+
+Ad-free and release setup
+-------------------------
+The Google Play product ID is remove_ads, a one-time non-consumable.
+Create and activate that product in the Play Console, set the desired
+price there (for example EUR 5), and use a license tester to test it.
+The app displays the localized price supplied by Play.
+
+Create an AdMob app and an interstitial ad unit, set up the required
+privacy/consent messages in AdMob, and pass the actual IDs when building
+a release:
+
+  .\gradlew.bat bundleRelease -PLANTERN_ADMOB_APP_ID=ca-app-pub-...~... -PLANTERN_ADMOB_INTERSTITIAL_ID=ca-app-pub-.../...
+
+Release builds deliberately refuse to proceed without those properties.
+Configure a release signing key and Google Play App Signing separately.
+Review the application ID for uniqueness before submitting the app.
+Complete Play's content rating, audience, ads and data-safety forms and
+publish an appropriate privacy policy based on the real SDK configuration.
+Choose the target audience before release. If it includes children, complete
+the applicable Play Families, age-treatment and ad-content configuration.
+Verify purchases, restores, privacy choices, test ads and real ad delivery
+with the configured Play/AdMob accounts before distribution.
+Also install the development APK on a phone and verify the screens, touch
+controls, save/resume, offline play, accessibility, and device performance.
+
+The permanent purchase is cached on this install, so previously confirmed
+ad-free access works offline. Restoring on another device or a fresh install
+requires Google Play connectivity and the account that bought it. This
+serverless design relies on client-side Play purchase state; it does not
+provide server-side fraud or refund verification.
+
+Art and sound
+-------------
+See ART-PROVENANCE.txt for the original generated image prompts and font
+license. Sound effects are synthesized by tools\generate_audio.py. The
+Fraunces font and its SIL Open Font License are bundled in app\src\main\assets.
