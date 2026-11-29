@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame — Screen Recorder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top"><div class="brand"><span class="brand-icon"><i></i></span>frame<span class="brand-dot">.</span></div><span class="top-note">YOUR SCREEN RECORDER</span></header>
+    <section class="intro"><div><h1>Capture what matters.</h1><p>Make a recording in a few clicks. It stays on your device.</p></div><span class="status" id="status"><span></span> Ready to capture</span></section>
+    <div class="workspace">
+      <section class="viewer" aria-label="Capture preview">
+        <div class="viewer-bar"><span>PREVIEW</span><span id="dimensions">No source selected</span></div>
+        <div class="preview" id="preview">
+          <div class="empty" id="empty"><div class="empty-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="9" width="36" height="27" rx="3"/><path d="M17 42h14M24 36v6M19 20l12 3.5-12 4z"/></svg></div><strong>Your canvas is waiting</strong><p>Choose a screen, window, or tab<br>to see it here.</p></div>
+          <div class="video-wrap" id="videoWrap" hidden><video id="video" autoplay muted playsinline></video><canvas id="selection" aria-label="Drag to select a recording area"></canvas></div>
+        </div>
+        <div class="viewer-foot"><span id="hint">Select a source to get started</span><span class="privacy"><span></span> Private by default</span></div>
+      </section>
+      <aside class="settings">
+        <div class="panel-head"><div><h2>Recording setup</h2><p>Set the scene for your capture.</p></div><span class="settings-icon">✳</span></div>
+        <div class="group"><label class="label">SOURCE</label><button class="source-button" id="choose"><span class="source-symbol">+</span><span><b id="sourceTitle">Choose what to share</b><small>Screen, window, or browser tab</small></span><span class="arrow">↗</span></button></div>
+        <fieldset class="group"><legend class="label">CAPTURE AREA</legend><div class="segmented"><label><input type="radio" name="area" value="full" checked><span>Full source</span></label><label><input type="radio" name="area" value="region"><span>Selected area</span></label></div><p class="help" id="areaHelp">Record the entire shared source.</p></fieldset>
+        <div class="group"><label class="label" for="duration">DURATION</label><div class="duration"><input id="duration" type="number" min="1" max="86400" placeholder="No limit" inputmode="numeric"><span>seconds</span></div><p class="help">Leave empty to stop manually.</p></div>
+        <div class="audio-row"><div><label for="audio">Capture audio</label><p>Share audio in the browser prompt.</p></div><label class="switch"><input id="audio" type="checkbox"><span></span></label></div>
+        <button class="record" id="record" disabled><span class="record-dot"></span> Start recording</button><button class="stop" id="stop" hidden><span class="stop-square"></span> Stop &amp; save recording</button>
+        <p class="shortcut">Stop anytime with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>9</kbd></p>
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <footer><span>Made for the moments worth keeping.</span><span>WEBM VIDEO · SAVED TO DOWNLOADS</span></footer>
+  </main>
+  <script src="recorder.js"></script>
+</body>
+</html>
