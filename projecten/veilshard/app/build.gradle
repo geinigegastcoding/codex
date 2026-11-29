@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+def playKey = providers.gradleProperty('veilshardPlayPublicKey').getOrElse('')
+def adsApp = providers.gradleProperty('veilshardAdMobAppId').getOrElse('ca-app-pub-3940256099942544~3347511713')
+def adsUnit = providers.gradleProperty('veilshardAdMobInterstitialId').getOrElse('ca-app-pub-3940256099942544/1033173712')
+def javaLiteral = { String value -> '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+
+android {
+    namespace 'com.veilshard.game'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'com.veilshard.game'
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+        manifestPlaceholders = [admobAppId: adsApp]
+        buildConfigField 'String', 'PLAY_PUBLIC_KEY', javaLiteral(playKey)
+        buildConfigField 'String', 'INTERSTITIAL_ID', javaLiteral(adsUnit)
+    }
+
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('verifyReleaseConfiguration') {
+    doLast {
+        if (!playKey || adsApp.contains('3940256099942544') || adsUnit.contains('3940256099942544')) {
+            throw new GradleException('Release requires a Play public key and real AdMob app and interstitial IDs. See RELEASE.txt.')
+        }
+    }
+}
+tasks.matching { it.name == 'preReleaseBuild' }.configureEach { dependsOn 'verifyReleaseConfiguration' }
+
+dependencies {
+    implementation 'com.android.billingclient:billing:9.1.0'
+    implementation 'com.google.android.gms:play-services-ads:25.4.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}

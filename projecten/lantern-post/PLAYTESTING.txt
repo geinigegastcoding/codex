@@ -1,0 +1,99 @@
+WICK & WAY: DESIGN AND TEST NOTES
+
+Design intent
+-------------
+Wick & Way is the working title. An initial name, Lantern Post, was changed
+after a name search surfaced another letter-delivery puzzle using that title:
+https://teqvault.online/index.html
+A web search does not establish trademark or store-name availability; check
+the final name and application ID before release.
+
+A delivery is a small, interruption-friendly tactical puzzle: collect at
+least two letters, watch the shadows' numbered next moves, and decide whether
+the optional third letter is worth the detour. A flare creates one moment of
+safety. Lights gradually restore the village, while failed routes can be
+replayed or reshuffled. All game state and opponent decisions are local.
+
+Research and review
+-------------------
+* Apple's game onboarding guidance informed the decision to introduce the
+  controls in context, with an optional rules screen rather than blocking the
+  first route behind a long tutorial.
+  https://developer.apple.com/app-store/onboarding-for-games/
+* The Into the Breach team's discussion of tactical readability informed the
+  visible, numbered shadow intentions. The marker for each shadow matches the
+  number on its destination; color is not the only cue.
+  https://www.gamedeveloper.com/design/-i-into-the-breach-i-dev-on-ui-design-sacrifice-cool-ideas-for-the-sake-of-clarity-every-time-
+* Android's guidance for custom views informed the virtual accessibility
+  hierarchy and descriptions for individual board tiles and controls.
+  https://developer.android.com/guide/topics/ui/accessibility/views/custom-views
+* Google's UMP documentation informed the consent gate and the privacy-options
+  entry point when it is required. The first consent form is deferred until a
+  completed-delivery break; ads are not requested until consent permits them.
+  https://developers.google.com/admob/android/privacy
+* Mobbin references were used to study the presentation of a puzzle entry flow
+  and a clear result, not to copy another game's artwork or interface.
+  https://mobbin.com/flows/4e32c4cb-6804-4eb2-9867-90e422ee5ef9
+  https://mobbin.com/screens/92ab8d9b-3897-4fd5-a786-eaa0164b977a
+
+Review led to visible board targets, simpler small game pieces, a staged
+second shadow, contextual instructions, a safe exit, a repeatable route after
+failure, and a more useful result screen. Screens were inspected through the
+actual Android Canvas drawing methods at compact and taller portrait sizes,
+and on an Android emulator. Layoutlib renders supplement device tests; they
+do not exercise Android input, lifecycle, or real display hardware.
+
+Automated and emulator checks
+-----------------------------
+Run .\test-game.ps1 -IncludeHumanish after setting JAVA_HOME to JDK 17.
+The fixed-seed checks cover 20,000 generated boards and 500 random-action
+sequences, including serialization and board invariants. A bounded solver
+found winning routes for 900 sampled goals: collect all letters, finish
+without damage, or do both. The imperfect-player simulation models one simple
+strategy with deliberate mistakes. Its results help compare difficulty, but
+are not observations of real players or proof of enjoyment.
+
+On an API 37 emulator, an offline delivery was completed and restored after a
+force-stop without awarding its rewards twice. A previous-version save was
+upgraded and resumed. An integrated test confirmed an immediate move save
+survived a force-stop, and that dragging from the flare control or across a
+pause overlay did not accidentally move the courier. Screenshots and logs are
+in build/device-review; they are local test artifacts and are not bundled.
+The board and help screens also remained legible in a visual check at Android
+font scale 1.3. UI Automator exposed descriptions for the 42 board tiles and
+the current route; this is not a substitute for a TalkBack usability session.
+
+With fresh app data and a working network, the first route started without a
+consent interruption. All 13 actions of a solved first route matched the saved
+game state; Google's test consent form appeared only after Next Delivery was
+selected. A release bundle build without AdMob IDs failed at the intended
+configuration guard, while the development APK and Android lint built
+successfully.
+
+For an accelerated ad-timing check on the isolated emulator, the delivery
+counter was set to three and two subsequent routes were actually played to
+completion. Google displayed an interstitial test ad after delivery five;
+closing it continued to the next route. This checks the test integration, not
+production ad availability, revenue, or Play purchase behavior.
+
+After loading the small sprites at display-appropriate resolutions, another
+upgrade preserved the saved route and a real move survived force-stop. On the
+same emulator, single HOME snapshots changed from 148,583 KB to 125,791 KB
+PSS; a single cold-start measurement was 2,171 ms before and 2,130 ms after.
+These are limited emulator observations, not a benchmark or a claim about
+performance on physical phones. The home and board were visually rechecked.
+
+Remaining validation
+--------------------
+Real people have not yet been observed playing. In particular, check whether
+the first route teaches shadow timing without explanation, whether the second
+shadow feels fair, and how long deliveries take. Accessibility descriptions
+and large-text layouts need testing with actual TalkBack users and a range of
+physical devices. Android lint reports two warnings about the intentional
+portrait orientation; Android may override it on larger displays.
+
+The development build uses Google's test ad IDs. A real ad unit, consent
+configuration, Play product, release signing, privacy policy, and Play Console
+setup are required before distribution. Real purchases, restores, refunds,
+and production ad delivery have not been verified against those accounts.
+See BUILDING.txt for setup details.

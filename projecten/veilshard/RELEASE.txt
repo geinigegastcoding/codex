@@ -1,0 +1,23 @@
+GOOGLE PLAY AND ADMOB RELEASE WORK — NOT YET PERFORMED
+
+This repository produces a development APK. Publishing, creating accounts, making a Play listing, creating products, and changing live monetization settings have not been authorized or performed.
+
+1. Confirm an available final application ID. The current ID is com.veilshard.game and has not been registered or checked for availability. Changing it creates a separate Android app and does not carry over private saves.
+2. Create and configure a Google Play developer account and payments profile, complete any required identity verification, and create the app. Generate and securely retain release-signing credentials. Plan for the separate debug-signing key and save-data limitation described in README.txt.
+3. In Play Console create an active, non-consumable one-time product with product ID remove_ads. Set a EUR base price around EUR 4.99 and review the localized prices and tax treatment. The app displays the actual localized price returned by Play; it does not hard-code a price.
+4. Obtain the app's Play Billing RSA public key. Set Gradle property veilshardPlayPublicKey to its Base64 value. This is a public verification key, not a private signing key. The app verifies purchase signatures locally, grants access only for PURCHASED transactions, caches ad-free access for offline use, and acknowledges unacknowledged purchases through Play Billing. Pending purchases are not granted.
+5. Create an AdMob app and an interstitial ad unit, and set Gradle properties veilshardAdMobAppId and veilshardAdMobInterstitialId to the real IDs. Configure the appropriate privacy and consent messages in AdMob's Privacy & messaging area. The code requests consent information on launch, shows a required form, offers a privacy-options entry point, and only requests an ad when the consent SDK permits it. No ads appear during a fight or after defeat; eligible interstitials are limited to every fourth victory and at least ten minutes apart. An owned remove-ads purchase suppresses ads.
+6. The release configuration guard rejects the default test ad IDs and a missing Play public key. Supply the properties securely in the local Gradle configuration or build environment, configure release signing separately, and produce a signed release artifact. Never put private signing keys or credentials in this repository.
+7. Publish an accurate privacy policy and complete Play's Data safety, advertising, content-rating, target-audience and other current declarations based on the actual configured SDKs and data flows. Confirm current Play requirements and target API rules at release time.
+8. Use a Play internal testing track and license testers to exercise purchase success, cancellation, pending payment, acknowledgement, offline restart, restore on another device, account changes, refund/revocation, and a failed acknowledgement retry. Test real AdMob consent geography, privacy choices, test-ad delivery, ad dismissal/failure, frequency caps and the purchased ad-free state. Also test on real low-, mid- and high-end devices and obtain independent human playtesting before launch.
+
+SERVERLESS TRADEOFF
+
+Purchase verification and acknowledgement are client-side to honor the no-backend requirement. This is weaker against device tampering than Google's recommended secure backend. A cached offline entitlement can remain active after a refund or account change; the application cannot reliably observe revocations while offline. Google Play and AdMob account configuration, their services, and internet access are needed for commerce and ads, but not for game progress or opponents.
+
+OFFICIAL REFERENCES
+
+https://developer.android.com/google/play/billing/integrate
+https://developer.android.com/google/play/billing/security
+https://developers.google.com/admob/android/privacy
+https://developers.google.com/admob/android/interstitial

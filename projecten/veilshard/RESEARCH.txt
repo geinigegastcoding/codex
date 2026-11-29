@@ -1,0 +1,20 @@
+DESIGN RESEARCH — 1 NOVEMBER 2026
+
+This was web research into player experience and game-design lessons; the competing games were not installed or personally playtested as part of this project. Their assets, code, worlds, characters and presentation were not used.
+
+1. Slay the Spire: the developers discuss how early testers were confused when they could not understand enemy intentions. Veilshard therefore displays the next enemy action and its damage before the player chooses a move. The actual turn rules, setting, progression and interface were developed for this project.
+https://arstechnica.com/gaming/2019/05/video-slay-the-spire-is-a-friendly-game-of-death-but-it-was-hard-to-get-it-right/
+https://www.megacrit.com/press-kits/slay-the-spire/
+
+2. Hades: the developer describes combat powers that alter the way a character fights. Veilshard uses three switchable disciplines with different immediate damage, bleeding and guarding trade-offs, plus permanent talents and guardian relics.
+https://www.supergiantgames.com/blog/gear-up-for-the-high-speed-update/
+
+3. Vampire Survivors: the official product page emphasizes short-input combat and permanent upgrades from play; player reviews also discuss the appeal and possible grind of repeated runs. Veilshard uses one-tap turns, local progress on every action and no loss of experience or currency on defeat. Its combat is deliberately turn-based, with individually telegraphed enemies.
+https://store.steampowered.com/app/1794680/Vampire_Survivors/
+https://apps.apple.com/us/app/vampire-survivors/id6444525702
+
+4. Diablo Immortal: reporting and player discussion criticized purchases tied closely to character power and repeated purchase prompts. Veilshard sells no power or randomized items. Its planned monetization is limited to capped interstitials between completed hunts and one permanent remove-ads product.
+https://www.pcgamer.com/diablo-immortal-microtransactions-have-sparked-a-brutal-backlash/
+https://www.reddit.com/r/Diablo/comments/v3r66p/diablo_immortal_is_one_of_the_most_frustrating/
+
+The prototype-like first emulator screens were reviewed visually. The initial simple geometric scenery and monsters were replaced with newly generated original game artwork; later screenshots show the hunter, enemy, intent, resources and actions together. See validation/screenshots/ for captured examples. These observations and automated simulations do not establish that real players find the game engaging: independent human playtesting remains necessary.

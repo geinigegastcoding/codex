@@ -1,0 +1,55 @@
+The village and courier were generated for this game (initially called
+Lantern Post, now Wick & Way) with the built-in image generation tool. They
+are bundled in app/src/main/assets.
+
+village.png prompt:
+Use case: stylized-concept
+Asset type: original background art for a portrait Android puzzle game.
+Primary request: Paint a warm, mysterious miniature night-time village seen
+from a gently elevated top-down angle, nestled in a dark forest at blue hour.
+A handful of crooked tiny houses, cobblestones and golden lanterns frame a
+calm empty central clearing.
+Style: premium hand-painted storybook game art with tactile painterly textures,
+sophisticated deep midnight blue, teal and warm amber; cinematic light,
+charming but not childish.
+Composition: portrait 9:16 artwork, environment details along the outer edges
+and bottom; broad quiet dark low-contrast central open area for a gameplay
+board. No people, no text, no UI, no logo, no watermark.
+
+courier.png prompt:
+Use case: stylized-concept
+Asset type: transparent game character sprite, displayed on a small tactical
+game board.
+Primary request: A charming little night-post courier wearing a deep teal
+hooded coat, a warm mustard scarf and a tan satchel, carrying a small glowing
+amber lantern. Character viewed from a gently elevated isometric three-quarter
+top-down angle, full body, centered.
+Style: premium hand-painted storybook mobile game sprite, simple memorable
+silhouette, beautiful painterly details, high contrast and very readable at
+tiny size; warm amber light against dark teal clothing.
+Composition: one single character, isolated, full body with generous
+transparent padding. Transparent background; no ground plane, no extra
+characters, no lettering, no logo, no watermark.
+
+Fraunces font: https://github.com/google/fonts/tree/main/ofl/fraunces
+The copyright and SIL Open Font License 1.1 are included in
+app/src/main/assets/fraunces-license.txt.
+
+courier-token.png and shadow-token.png were generated with the built-in
+image generation tool using courier.png and village.png, respectively, as
+style references. Their full, exact prompts are embedded in the PNG metadata.
+
+courier-token.png: Redraw the same teal-hooded, golden-scarfed courier as
+a simple, readable 48-pixel game piece with a satchel and amber lantern,
+on a transparent background.
+
+shadow-token.png: Create a playful, smoky indigo shadow creature with bright
+ivory eyes, matching the night-village storybook art, on transparency.
+
+tree-token.png was generated with the built-in image generation tool using
+village.png as its style reference. Its exact prompt is embedded in the PNG.
+
+village-unlit.png and village-bright.png are lighting edits made with the
+built-in image generation tool from village.png. Their exact prompts are
+embedded in each PNG. The game changes among these illustrations as village
+lights are restored.
