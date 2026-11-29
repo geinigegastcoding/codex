@@ -1,0 +1,903 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 2b01ae0..b269dcd 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -69,3 +69,13 @@ Do not add/don't:
+ 2. Confirm links/routes/metadata still match website intent.
+ 3. Confirm copy and visuals align with `Buildtools` brand docs.
+ 4. Summarize what changed and any caveats.
++
++<!-- BEGIN:nextjs-agent-rules -->
++
++## This is NOT the Next.js you know
++
++This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
++
++This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
++
++<!-- END:nextjs-agent-rules -->
+diff --git a/app/aeo-optimalisatie/page.tsx b/app/aeo-optimalisatie/page.tsx
+index 57129d1..afff763 100644
+--- a/app/aeo-optimalisatie/page.tsx
++++ b/app/aeo-optimalisatie/page.tsx
+@@ -1,17 +1,7 @@
+-import type { Metadata } from "next";
+-import { ContentPage } from "@/components/content-page";
+-import { pageIcons, servicePages } from "@/content/pages";
+-import { metadataForPath } from "@/content/seo";
++import { LegacyServicePage } from "@/components/landing-route-page";
+ 
+-export const metadata: Metadata = metadataForPath("/aeo-optimalisatie");
++export const metadata = { title: "MagisData | Praktische AI voor ondernemers", description: "Ontdek hoe MagisData helpt met praktische AI-workflows.", robots: { index: false, follow: true } };
+ 
+-export default function AeoOptimizationPage() {
+-  return (
+-    <ContentPage
+-      content={servicePages["aeo-optimization"]}
+-      icon={pageIcons["aeo-optimization"]}
+-      pathname="/aeo-optimalisatie"
+-      schemaKind="service"
+-    />
+-  );
++export default function Page() {
++  return <LegacyServicePage />;
+ }
+diff --git a/app/contact/page.tsx b/app/contact/page.tsx
+index a217fa2..c1fb0db 100644
+--- a/app/contact/page.tsx
++++ b/app/contact/page.tsx
+@@ -6,22 +6,22 @@ import { JsonLd } from "@/components/json-ld";
+ import { breadcrumbSchema, graphSchema, webPageSchema } from "@/schemas/seo";
+ 
+ export const metadata: Metadata = {
+-  title: "Plan een AI-scan voor je bedrijf",
+-  description: "Vertel waar je bedrijf tijd laat liggen. MagisData geeft je een eerste richting voor audit, bouw of enablement.",
++  title: "Bespreek je werk voor je bedrijf",
++  description: "Bespreek je ideeën voor AI-systemen, automatisering en integraties met MagisData.",
+   alternates: { canonical: "https://magisdata.nl/contact" }
+ };
+ 
+ export default function ContactPage() {
+   const schema = graphSchema([
+-    webPageSchema({ path: "/contact", name: "Plan een AI-scan met MagisData", description: metadata.description ?? "" }),
++    webPageSchema({ path: "/contact", name: "Bespreek je werk met MagisData", description: metadata.description ?? "" }),
+     breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])
+   ]);
+ 
+   return (
+     <main>
+       <JsonLd data={schema} />
+-      <section className="bg-blue-soft py-20 md:py-32"><div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Eerste gesprek</p><h1 className="mt-5 max-w-3xl text-balance text-[3.4rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[5.5rem]">Waar laat je bedrijf tijd liggen?</h1><p className="mt-7 max-w-xl text-lg leading-8 text-muted">Vertel kort wat er nu steeds terugkomt. We kijken samen of een audit, build of leertraject de logische volgende stap is.</p><div className="mt-8 grid gap-3 text-sm font-semibold text-navy">{["30 minuten, zonder verkooppraat.", "Een concrete eerste richting.", "Geen verplicht voorstel."].map((item) => <div className="flex items-start gap-3" key={item}><Check aria-hidden="true" className="mt-0.5 shrink-0 text-blue" size={17} />{item}</div>)}</div><div className="mt-8 flex items-center gap-3 text-sm text-muted"><Mail aria-hidden="true" className="text-blue" size={17} /> contact<span>@</span>magisdata.nl</div></div><div className="border border-line-strong bg-white p-6 shadow-card md:p-8"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Plan je AI-scan</p><h2 className="mt-3 text-3xl font-medium tracking-[-0.06em] text-navy">Kort is goed.</h2><p className="mt-3 text-sm leading-7 text-muted">Omschrijf het proces of de taak waar je vanaf wilt. De rest vullen we samen aan.</p></div><ContactForm /></div></div></section>
+-      <section className="py-16"><div className="container flex flex-col justify-between gap-5 border-t border-line pt-6 text-sm text-muted sm:flex-row"><span>Lievereerst lezen?</span><Link className="inline-flex items-center gap-2 font-semibold text-blue" href="/">Terug naar de homepage <ArrowUpRight aria-hidden="true" size={15} /></Link></div></section>
++      <section className="bg-blue-soft py-20 md:py-32"><div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Eerste gesprek</p><h1 className="mt-5 max-w-3xl text-balance text-[2.7rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[4.2rem]">Waar laat je bedrijf tijd liggen?</h1><p className="mt-7 max-w-xl text-lg leading-8 text-muted">Vertel kort wat er nu steeds terugkomt. We kijken samen of een AI-workflow een logische volgende stap is.</p><div className="mt-8 grid gap-3 text-sm font-semibold text-navy">{["Direct contact met Dani?l.", "Een concrete eerste richting.", "Geen verplicht voorstel."].map((item) => <div className="flex items-start gap-3" key={item}><Check aria-hidden="true" className="mt-0.5 shrink-0 text-blue" size={17} />{item}</div>)}</div><div className="mt-8 flex items-center gap-3 text-sm text-muted"><Mail aria-hidden="true" className="text-blue" size={17} /> contact<span>@</span>magisdata.nl</div></div><div className="border border-line-strong bg-white p-6 shadow-card md:p-8"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Stuur je vraag</p><h2 className="mt-3 text-3xl font-medium tracking-[-0.06em] text-navy">Kort is goed.</h2><p className="mt-3 text-sm leading-7 text-muted">Omschrijf het proces of de taak waar je vanaf wilt. De rest vullen we samen aan.</p></div><ContactForm /></div></div></section>
++      <section className="py-16"><div className="container flex flex-col justify-between gap-5 border-t border-line pt-6 text-sm text-muted sm:flex-row"><span>Liever eerst lezen?</span><Link className="inline-flex items-center gap-2 font-semibold text-blue" href="/">Terug naar de homepage <ArrowUpRight aria-hidden="true" size={15} /></Link></div></section>
+     </main>
+   );
+ }
+diff --git a/app/diensten/page.tsx b/app/diensten/page.tsx
+index 911f77e..ac8346b 100644
+--- a/app/diensten/page.tsx
++++ b/app/diensten/page.tsx
+@@ -5,15 +5,15 @@ import { JsonLd } from "@/components/json-ld";
+ import { breadcrumbSchema, graphSchema, webPageSchema } from "@/schemas/seo";
+ 
+ export const metadata: Metadata = {
+-  title: "AI-systemen bouwen voor e-mail, leads en kenniswerk",
++  title: "AI-systemen en integraties voor jouw bedrijf",
+   description: "Van AI-audit tot werkend systeem: MagisData bouwt praktische AI-systemen rond de processen van je bedrijf.",
+   alternates: { canonical: "https://magisdata.nl/diensten" }
+ };
+ 
+ const routes = [
+-  { icon: ScanLine, label: "01 / Audit", title: "Ontdek waar tijd weglekt", text: "We brengen terugkerend werk, tools en beslismomenten in kaart. Je krijgt een korte routekaart met wat eerst logisch is." },
+-  { icon: Workflow, label: "02 / Build", title: "Laat het systeem bouwen", text: "We koppelen je bestaande tools en bouwen een eerste workflow die met echte input getest wordt." },
+-  { icon: BrainCircuit, label: "03 / Enable", title: "Leer ermee werken", text: "Je team begrijpt wat er gebeurt en kan de werkwijze later zelf verder uitbreiden." }
++  { icon: ScanLine, label: "01 / Verkennen", title: "Ontdek waar tijd weglekt", text: "We brengen terugkerend werk, tools en beslismomenten in kaart. Je krijgt een korte routekaart met wat eerst logisch is." },
++  { icon: Workflow, label: "02 / Bouwen", title: "Laat het systeem bouwen", text: "We bouwen het AI-systeem, koppelen je bestaande tools en testen het met echte input." },
++  { icon: BrainCircuit, label: "03 / Uitleg", title: "Leer ermee werken", text: "Je team begrijpt wat er gebeurt en kan de werkwijze later zelf verder uitbreiden." }
+ ];
+ 
+ export default function ServicesPage() {
+@@ -29,23 +29,23 @@ export default function ServicesPage() {
+         <div className="container grid gap-12 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+           <div>
+             <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Systemen</p>
+-            <h1 className="mt-5 max-w-4xl text-balance text-[3.4rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[5.5rem]">AI die in je werk past.</h1>
++            <h1 className="mt-5 max-w-4xl text-balance text-[2.7rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[4.2rem]">AI die in je werk past.</h1>
+             <p className="mt-7 max-w-2xl text-lg leading-8 text-muted">MagisData helpt bedrijven van losse experimenten naar een werkende combinatie van AI, tools, instructies en menselijke controle.</p>
+-            <div className="mt-8 flex flex-wrap gap-4"><Link className="inline-flex items-center gap-2 bg-blue px-5 py-3.5 text-sm font-bold text-white" href="/contact">Plan een AI-scan <ArrowUpRight aria-hidden="true" size={17} /></Link><Link className="inline-flex items-center gap-2 border border-line-strong bg-white px-5 py-3.5 text-sm font-bold text-navy" href="/#rekenen">Bereken je tijdwaarde</Link></div>
++            <div className="mt-8 flex flex-wrap gap-4"><Link className="inline-flex items-center gap-2 bg-blue px-5 py-3.5 text-sm font-bold text-white" href="/contact">Bespreek je werk <ArrowUpRight aria-hidden="true" size={17} /></Link><Link className="inline-flex items-center gap-2 border border-line-strong bg-white px-5 py-3.5 text-sm font-bold text-navy" href="/#rekenen">Bereken je tijdwaarde</Link></div>
+           </div>
+           <p className="border-l border-blue/40 pl-6 text-sm leading-7 text-muted">Geen algemene toolselectie. We starten bij een proces dat nu geld, aandacht of snelheid kost en maken dat concreet.</p>
+         </div>
+       </section>
+       <section className="py-20 md:py-32">
+         <div className="container">
+-          <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Drie manieren om te starten</p><h2 className="mt-4 text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Kies de kleinste stap die je verder helpt.</h2></div>
++          <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Zo werken we samen</p><h2 className="mt-4 text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-5xl">Van idee naar een werkend systeem.</h2></div>
+           <div className="mt-14 grid gap-8 border-t border-line-strong pt-8 md:grid-cols-3">{routes.map(({ icon: Icon, ...route }) => <article className="grid gap-4" key={route.label}><Icon aria-hidden="true" className="text-blue" size={24} /><p className="text-xs font-bold uppercase tracking-[0.14em] text-blue">{route.label}</p><h3 className="text-2xl font-medium tracking-[-0.05em] text-navy">{route.title}</h3><p className="text-sm leading-7 text-muted">{route.text}</p></article>)}</div>
+         </div>
+       </section>
+       <section className="border-y border-line bg-blue-soft py-20 md:py-28">
+-        <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Wat er gebouwd kan worden</p><h2 className="mt-4 max-w-xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Van inbox tot second brain.</h2></div><div className="grid gap-0 border-t border-line-strong"><div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[0.55fr_1fr]"><strong>E-mail en leads</strong><span className="text-sm leading-7 text-muted">Sorteren, samenvatten, concepten maken en opvolging voorbereiden met menselijke controle.</span></div><div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[0.55fr_1fr]"><strong>Rapportages en data</strong><span className="text-sm leading-7 text-muted">Informatie uit bestaande tools verzamelen en omzetten naar een briefing waar je team mee kan werken.</span></div><div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[0.55fr_1fr]"><strong>Second brain en skills</strong><span className="text-sm leading-7 text-muted">Je kennis, stijl en terugkerende werkwijze vastleggen zodat AI beter op jouw context aansluit.</span></div></div></div>
++        <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Wat er gebouwd kan worden</p><h2 className="mt-4 max-w-xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-5xl">AI verbonden met je bedrijf.</h2></div><div className="grid gap-0 border-t border-line-strong"><div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[0.55fr_1fr]"><strong>Processen en integraties</strong><span className="text-sm leading-7 text-muted">Koppel je bestaande software en laat informatie tussen stappen en teams doorstromen.</span></div><div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[0.55fr_1fr]"><strong>Rapportages en data</strong><span className="text-sm leading-7 text-muted">Informatie uit bestaande tools verzamelen en omzetten naar een briefing waar je team mee kan werken.</span></div><div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[0.55fr_1fr]"><strong>Bedrijfskennis</strong><span className="text-sm leading-7 text-muted">Veelgebruikte informatie en werkwijzen overzichtelijk maken voor je team.</span></div><div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[0.55fr_1fr]"><strong>E-mail en leads</strong><span className="text-sm leading-7 text-muted">Sorteren, samenvatten, concepten maken en opvolging voorbereiden met menselijke controle.</span></div></div></div>
+       </section>
+-      <section className="py-20 md:py-28"><div className="container flex flex-col justify-between gap-8 border-t border-line-strong pt-8 md:flex-row md:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Klaar voor een eerste route?</p><h2 className="mt-4 max-w-2xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Begin bij werk dat je elke week opnieuw doet.</h2></div><Link className="inline-flex shrink-0 items-center gap-2 bg-blue px-5 py-3.5 text-sm font-bold text-white" href="/contact">Plan een AI-scan <ArrowUpRight aria-hidden="true" size={17} /></Link></div></section>
++      <section className="py-20 md:py-28"><div className="container flex flex-col justify-between gap-8 border-t border-line-strong pt-8 md:flex-row md:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Klaar voor een eerste route?</p><h2 className="mt-4 max-w-2xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-5xl">Begin bij werk dat je elke week opnieuw doet.</h2></div><Link className="inline-flex shrink-0 items-center gap-2 bg-blue px-5 py-3.5 text-sm font-bold text-white" href="/contact">Bespreek je werk <ArrowUpRight aria-hidden="true" size={17} /></Link></div></section>
+     </main>
+   );
+ }
+diff --git a/app/geo-optimalisatie/page.tsx b/app/geo-optimalisatie/page.tsx
+index cc868fc..afff763 100644
+--- a/app/geo-optimalisatie/page.tsx
++++ b/app/geo-optimalisatie/page.tsx
+@@ -1,17 +1,7 @@
+-import type { Metadata } from "next";
+-import { ContentPage } from "@/components/content-page";
+-import { pageIcons, servicePages } from "@/content/pages";
+-import { metadataForPath } from "@/content/seo";
++import { LegacyServicePage } from "@/components/landing-route-page";
+ 
+-export const metadata: Metadata = metadataForPath("/geo-optimalisatie");
++export const metadata = { title: "MagisData | Praktische AI voor ondernemers", description: "Ontdek hoe MagisData helpt met praktische AI-workflows.", robots: { index: false, follow: true } };
+ 
+-export default function GeoOptimizationPage() {
+-  return (
+-    <ContentPage
+-      content={servicePages["geo-optimization"]}
+-      icon={pageIcons["geo-optimization"]}
+-      pathname="/geo-optimalisatie"
+-      schemaKind="service"
+-    />
+-  );
++export default function Page() {
++  return <LegacyServicePage />;
+ }
+diff --git a/app/globals.css b/app/globals.css
+index b946f55..06007ec 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -462,7 +462,7 @@ html.has-scroll-reveal .system-row:nth-child(3) { transition-delay: 140ms; }
+ .calculator-intro h2 {
+   max-width: 820px;
+   margin-top: 0.8rem;
+-  font-size: clamp(2.4rem, 4.8vw, 5.6rem);
++  font-size: clamp(2.1rem, 4vw, 4rem);
+   font-weight: 500;
+   letter-spacing: -0.075em;
+   line-height: 0.98;
+@@ -1383,10 +1383,10 @@ html.has-scroll-reveal .system-row:nth-child(3) { transition-delay: 140ms; }
+ .center-hero-content h1 {
+   max-width: 48rem;
+   margin: 1.2rem auto 0;
+-  font-size: clamp(2.8rem, 5.4vw, 5.6rem);
++  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+   font-weight: 500;
+-  letter-spacing: -0.085em;
+-  line-height: 0.93;
++  letter-spacing: -0.05em;
++  line-height: 1.08;
+   text-wrap: balance;
+ }
+ 
+@@ -1418,7 +1418,7 @@ html.has-scroll-reveal .system-row:nth-child(3) { transition-delay: 140ms; }
+   }
+ 
+   .center-hero-content h1 {
+-    font-size: clamp(2.65rem, 13vw, 4.4rem);
++    font-size: clamp(2.3rem, 10vw, 3.5rem);
+   }
+ 
+   .center-hero-actions {
+diff --git a/app/inzichten/page.tsx b/app/inzichten/page.tsx
+index bfde809..bc4a8e9 100644
+--- a/app/inzichten/page.tsx
++++ b/app/inzichten/page.tsx
+@@ -26,15 +26,16 @@ export default function InzichtenPage() {
+             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange">Kennisbank</p>
+           </div>
+           <h1 className="text-[2.5em] sm:text-[3.5em] md:text-[4em] font-extrabold tracking-[-0.03em] text-navy">
+-            Inzichten & Praktische Antwoorden
++            Praktische idee?n voor je bedrijf
+           </h1>
+           <p className="mt-4 text-lg leading-8 text-muted">
+-            Korte, direct toepasbare artikelen over hoe je als lokale dienstverlener je website, vindbaarheid en aanvragen verbetert.
++            Begin met ??n taak die elke week terugkomt. Schrijf op wat binnenkomt, welke informatie je nodig hebt en wie de uitkomst controleert. Zo zie je waar een AI-workflow kan helpen.
+           </p>
+         </div>
+       </section>
+ 
+       <section className="container max-w-4xl grid gap-6">
++        <p className="text-sm text-muted">Uit het archief: praktische artikelen over websites en vindbaarheid.</p>
+         {articles.map((article) => (
+           <Link href={`/inzichten/${article.slug}`} key={article.slug} className="group block">
+             <article className="rounded-2xl border border-line bg-white p-6 md:p-8 shadow-sm transition hover:border-orange-soft hover:shadow-md">
+diff --git a/app/over-ons/page.tsx b/app/over-ons/page.tsx
+index 67e2e0d..a08b23b 100644
+--- a/app/over-ons/page.tsx
++++ b/app/over-ons/page.tsx
+@@ -13,7 +13,7 @@ export const metadata: Metadata = {
+ const principles = [
+   { icon: Compass, title: "Eerst begrijpen", text: "We starten bij je bedrijf, je manier van werken en het werk dat terugkomt. Niet bij een trend of tool." },
+   { icon: Network, title: "Systemen boven losse prompts", text: "Een prompt kan handig zijn. Een systeem maakt duidelijk wat er binnenkomt, wat AI doet en waar jij controleert." },
+-  { icon: SquareStack, title: "Zelf kunnen uitbreiden", text: "We maken de logica zichtbaar, zodat je later zelf skills, bronnen en nieuwe workflows kunt toevoegen." }
++  { icon: SquareStack, title: "Zelf kunnen uitbreiden", text: "We maken de logica zichtbaar, zodat je later zelf bronnen en nieuwe workflows kunt toevoegen." }
+ ];
+ 
+ export default function AboutPage() {
+@@ -25,10 +25,10 @@ export default function AboutPage() {
+   return (
+     <main>
+       <JsonLd data={schema} />
+-      <section className="bg-blue-soft py-20 md:py-32"><div className="container grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Over MagisData</p><h1 className="mt-5 max-w-4xl text-balance text-[3.4rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[5.5rem]">AI begrijpelijk maken. En bruikbaar.</h1></div><div className="max-w-xl"><p className="text-lg leading-8 text-muted">MagisData is de AI-pivot van Daniel Magis: een kleine studio voor ondernemers die niet nog een tool willen, maar een werkwijze die hun bedrijf kent.</p><p className="mt-5 text-sm leading-7 text-muted">We combineren onderzoek, bouwen en kennisoverdracht. Zo ontstaat er iets dat niet alleen vandaag indruk maakt, maar morgen nog steeds gebruikt wordt.</p></div></div></section>
+-      <section className="py-20 md:py-32"><div className="container"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Waar we in geloven</p><h2 className="mt-4 text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Rust is een voordeel als de techniek complex wordt.</h2></div><div className="mt-14 grid gap-10 border-t border-line-strong pt-8 md:grid-cols-3">{principles.map(({ icon: Icon, ...principle }) => <article className="grid gap-4" key={principle.title}><Icon aria-hidden="true" className="text-blue" size={24} /><h3 className="text-2xl font-medium tracking-[-0.05em] text-navy">{principle.title}</h3><p className="text-sm leading-7 text-muted">{principle.text}</p></article>)}</div></div></section>
+-      <section className="border-y border-line bg-blue-soft py-20 md:py-28"><div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">De belofte</p><h2 className="mt-4 max-w-xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Je houdt de regie.</h2></div><div className="grid gap-4">{["Je weet waarom een systeem iets doet.", "Je ziet waar menselijke controle nodig blijft.", "Je kunt de werkwijze later zelf verder bouwen.", "Je krijgt geen belofte die niet te testen is."].map((item) => <div className="flex items-start gap-3 border-b border-line py-4 text-sm font-semibold text-navy" key={item}><Check aria-hidden="true" className="mt-0.5 shrink-0 text-blue" size={17} />{item}</div>)}</div></div></section>
+-      <section className="py-20 md:py-28"><div className="container flex flex-col justify-between gap-8 border-t border-line-strong pt-8 md:flex-row md:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Volgende stap</p><h2 className="mt-4 max-w-2xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Vertel waar je nu nog op vastloopt.</h2></div><Link className="inline-flex shrink-0 items-center gap-2 bg-blue px-5 py-3.5 text-sm font-bold text-white" href="/contact">Plan een AI-scan <ArrowUpRight aria-hidden="true" size={17} /></Link></div></section>
++      <section className="bg-blue-soft py-20 md:py-32"><div className="container grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Over MagisData</p><h1 className="mt-5 max-w-4xl text-balance text-[2.7rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[4.2rem]">AI begrijpelijk maken. En bruikbaar.</h1></div><div className="max-w-xl"><p className="text-lg leading-8 text-muted">MagisData is de studio van Daniel Magis: een kleine studio voor ondernemers die niet nog een tool willen, maar een werkwijze die hun bedrijf kent.</p><p className="mt-5 text-sm leading-7 text-muted">We combineren onderzoek, bouwen en kennisoverdracht. Zo ontstaat er iets dat niet alleen vandaag indruk maakt, maar morgen nog steeds gebruikt wordt.</p></div></div></section>
++      <section className="py-20 md:py-32"><div className="container"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Waar we in geloven</p><h2 className="mt-4 text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-5xl">Rust is een voordeel als de techniek complex wordt.</h2></div><div className="mt-14 grid gap-10 border-t border-line-strong pt-8 md:grid-cols-3">{principles.map(({ icon: Icon, ...principle }) => <article className="grid gap-4" key={principle.title}><Icon aria-hidden="true" className="text-blue" size={24} /><h3 className="text-2xl font-medium tracking-[-0.05em] text-navy">{principle.title}</h3><p className="text-sm leading-7 text-muted">{principle.text}</p></article>)}</div></div></section>
++      <section className="border-y border-line bg-blue-soft py-20 md:py-28"><div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">De belofte</p><h2 className="mt-4 max-w-xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-5xl">Je houdt de regie.</h2></div><div className="grid gap-4">{["Je weet waarom een systeem iets doet.", "Je ziet waar menselijke controle nodig blijft.", "Je kunt de werkwijze later zelf verder bouwen.", "Je krijgt geen belofte die niet te testen is."].map((item) => <div className="flex items-start gap-3 border-b border-line py-4 text-sm font-semibold text-navy" key={item}><Check aria-hidden="true" className="mt-0.5 shrink-0 text-blue" size={17} />{item}</div>)}</div></div></section>
++      <section className="py-20 md:py-28"><div className="container flex flex-col justify-between gap-8 border-t border-line-strong pt-8 md:flex-row md:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Volgende stap</p><h2 className="mt-4 max-w-2xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-5xl">Vertel waar je nu nog op vastloopt.</h2></div><Link className="inline-flex shrink-0 items-center gap-2 bg-blue px-5 py-3.5 text-sm font-bold text-white" href="/contact">Bespreek je werk <ArrowUpRight aria-hidden="true" size={17} /></Link></div></section>
+     </main>
+   );
+ }
+diff --git a/app/roi-calculator/page.tsx b/app/roi-calculator/page.tsx
+index 8b3abd7..afff763 100644
+--- a/app/roi-calculator/page.tsx
++++ b/app/roi-calculator/page.tsx
+@@ -1,105 +1,7 @@
+-import type { Metadata } from "next";
+-import Link from "next/link";
+-import { ArrowRight, Calculator, ExternalLink, ShieldCheck } from "lucide-react";
+-import { metadataForPath } from "@/content/seo";
+-import { JsonLd } from "@/components/json-ld";
+-import { graphSchema, webPageSchema } from "@/schemas/seo";
+-import { RoiCalculatorClient } from "./RoiCalculatorClient";
+-import { FinalCta } from "@/components/homepage-sections";
++import { LegacyServicePage } from "@/components/landing-route-page";
+ 
+-export const metadata: Metadata = metadataForPath("/roi-calculator");
++export const metadata = { title: "MagisData | Praktische AI voor ondernemers", description: "Ontdek hoe MagisData helpt met praktische AI-workflows.", robots: { index: false, follow: true } };
+ 
+-export default function RoiCalculatorPage() {
+-  const schema = graphSchema([
+-    webPageSchema({
+-      path: "/roi-calculator",
+-      name: "Website ROI Calculator | Bereken je Return on Investment",
+-      description: metadata.description ?? ""
+-    })
+-  ]);
+-
+-  return (
+-    <main>
+-      <JsonLd data={schema} />
+-      
+-      {/* Hero Section */}
+-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden">
+-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-soft/40 via-cream to-white"></div>
+-        <div className="container max-w-4xl mx-auto text-center">
+-          <p className="text-sm font-extrabold uppercase tracking-widest text-orange mb-4 flex items-center justify-center gap-2">
+-            <Calculator className="w-4 h-4" />
+-            Interactieve Tool
+-          </p>
+-          <h1 className="text-[2.5em] sm:text-[3.5em] md:text-[4em] font-extrabold text-navy tracking-tight mb-6">
+-            Wat levert een nieuwe website eigenlijk op?
+-          </h1>
+-          <p className="text-lg md:text-xl text-muted leading-relaxed max-w-2xl mx-auto">
+-            Een website is geen kostenpost, maar een investering in je bedrijf. Gebruik onze ROI-calculator om direct te zien wat een professionele website jou kan opleveren in het eerste jaar.
+-          </p>
+-        </div>
+-      </section>
+-
+-      {/* Calculator Section */}
+-      <section className="pb-16 md:pb-24">
+-        <div className="container max-w-5xl mx-auto">
+-          <RoiCalculatorClient />
+-        </div>
+-      </section>
+-
+-      {/* Explanation & Links Section */}
+-      <section className="py-16 md:py-24 bg-cream/30 border-t border-line">
+-        <div className="container max-w-4xl mx-auto">
+-          <div className="grid md:grid-cols-2 gap-12 items-start">
+-            <div>
+-              <h2 className="text-3xl font-extrabold text-navy tracking-tight mb-6">
+-                Hoe berekenen we deze ROI?
+-              </h2>
+-              <div className="space-y-4 text-muted leading-relaxed">
+-                <p>
+-                  De verwachte waardecreatie in onze calculator is gebaseerd op een <strong>conservatieve inschatting</strong> van de impact die een sterke online aanwezigheid heeft op jouw specifieke bedrijfsfase.
+-                </p>
+-                <p>
+-                  Een beter gestructureerde website verhoogt niet alleen de conversie (het percentage bezoekers dat contact opneemt), maar zorgt door goede bewijsvoering en autoriteit ook voor kwalitatievere leads die sneller 'ja' zeggen tegen jouw prijzen.
+-                </p>
+-                <ul className="mt-6 space-y-3">
+-                  <li className="flex items-start">
+-                    <ShieldCheck className="w-5 h-5 text-green mt-0.5 mr-3 flex-shrink-0" />
+-                    <span>Focus op conversie-optimalisatie.</span>
+-                  </li>
+-                  <li className="flex items-start">
+-                    <ShieldCheck className="w-5 h-5 text-green mt-0.5 mr-3 flex-shrink-0" />
+-                    <span>Duidelijke, drempelvrije contactroutes.</span>
+-                  </li>
+-                  <li className="flex items-start">
+-                    <ShieldCheck className="w-5 h-5 text-green mt-0.5 mr-3 flex-shrink-0" />
+-                    <span>Sterke bewijsvoering die vertrouwen wekt.</span>
+-                  </li>
+-                </ul>
+-              </div>
+-            </div>
+-
+-            <div className="bg-white rounded-3xl border border-line p-8 shadow-sm">
+-              <h3 className="text-xl font-extrabold text-navy mb-4">Meer weten over onze aanpak?</h3>
+-              <p className="text-sm text-muted mb-6">
+-                Lees meer over hoe wij websites bouwen of bekijk direct de exacte opbouw en inbegrepen functionaliteiten van onze pakketten.
+-              </p>
+-              
+-              <div className="space-y-3">
+-                <Link href="/webontwikkeling" className="flex items-center justify-between p-4 rounded-xl border border-line hover:border-orange hover:bg-orange-soft/20 transition-all group">
+-                  <span className="font-bold text-navy text-sm">Onze visie op webontwikkeling</span>
+-                  <ExternalLink className="w-4 h-4 text-muted group-hover:text-orange transition-colors" />
+-                </Link>
+-                <Link href="/diensten" className="flex items-center justify-between p-4 rounded-xl border border-line hover:border-orange hover:bg-orange-soft/20 transition-all group">
+-                  <span className="font-bold text-navy text-sm">Bekijk alle pakketten & prijzen</span>
+-                  <ExternalLink className="w-4 h-4 text-muted group-hover:text-orange transition-colors" />
+-                </Link>
+-              </div>
+-            </div>
+-          </div>
+-        </div>
+-      </section>
+-
+-      <FinalCta />
+-    </main>
+-  );
++export default function Page() {
++  return <LegacyServicePage />;
+ }
+diff --git a/app/seo-diensten/page.tsx b/app/seo-diensten/page.tsx
+index 423fe3b..afff763 100644
+--- a/app/seo-diensten/page.tsx
++++ b/app/seo-diensten/page.tsx
+@@ -1,17 +1,7 @@
+-import type { Metadata } from "next";
+-import { ContentPage } from "@/components/content-page";
+-import { pageIcons, servicePages } from "@/content/pages";
+-import { metadataForPath } from "@/content/seo";
++import { LegacyServicePage } from "@/components/landing-route-page";
+ 
+-export const metadata: Metadata = metadataForPath("/seo-diensten");
++export const metadata = { title: "MagisData | Praktische AI voor ondernemers", description: "Ontdek hoe MagisData helpt met praktische AI-workflows.", robots: { index: false, follow: true } };
+ 
+-export default function SeoServicesPage() {
+-  return (
+-    <ContentPage
+-      content={servicePages["seo-services"]}
+-      icon={pageIcons["seo-services"]}
+-      pathname="/seo-diensten"
+-      schemaKind="service"
+-    />
+-  );
++export default function Page() {
++  return <LegacyServicePage />;
+ }
+diff --git a/app/strategisch-advies/page.tsx b/app/strategisch-advies/page.tsx
+index d26f6e7..afff763 100644
+--- a/app/strategisch-advies/page.tsx
++++ b/app/strategisch-advies/page.tsx
+@@ -1,17 +1,7 @@
+-import type { Metadata } from "next";
+-import { ContentPage } from "@/components/content-page";
+-import { pageIcons, servicePages } from "@/content/pages";
+-import { metadataForPath } from "@/content/seo";
++import { LegacyServicePage } from "@/components/landing-route-page";
+ 
+-export const metadata: Metadata = metadataForPath("/strategisch-advies");
++export const metadata = { title: "MagisData | Praktische AI voor ondernemers", description: "Ontdek hoe MagisData helpt met praktische AI-workflows.", robots: { index: false, follow: true } };
+ 
+-export default function StrategicConsultingPage() {
+-  return (
+-    <ContentPage
+-      content={servicePages["strategic-consulting"]}
+-      icon={pageIcons["strategic-consulting"]}
+-      pathname="/strategisch-advies"
+-      schemaKind="service"
+-    />
+-  );
++export default function Page() {
++  return <LegacyServicePage />;
+ }
+diff --git a/app/webontwikkeling/page.tsx b/app/webontwikkeling/page.tsx
+index ab4fc98..afff763 100644
+--- a/app/webontwikkeling/page.tsx
++++ b/app/webontwikkeling/page.tsx
+@@ -1,17 +1,7 @@
+-import type { Metadata } from "next";
+-import { ContentPage } from "@/components/content-page";
+-import { pageIcons, servicePages } from "@/content/pages";
+-import { metadataForPath } from "@/content/seo";
++import { LegacyServicePage } from "@/components/landing-route-page";
+ 
+-export const metadata: Metadata = metadataForPath("/webontwikkeling");
++export const metadata = { title: "MagisData | Praktische AI voor ondernemers", description: "Ontdek hoe MagisData helpt met praktische AI-workflows.", robots: { index: false, follow: true } };
+ 
+-export default function WebDevelopmentPage() {
+-  return (
+-    <ContentPage
+-      content={servicePages["web-development"]}
+-      icon={pageIcons["web-development"]}
+-      pathname="/webontwikkeling"
+-      schemaKind="service"
+-    />
+-  );
++export default function Page() {
++  return <LegacyServicePage />;
+ }
+diff --git a/components/ai-homepage.tsx b/components/ai-homepage.tsx
+index e6c22d8..f8598f4 100644
+--- a/components/ai-homepage.tsx
++++ b/components/ai-homepage.tsx
+@@ -4,15 +4,11 @@ import {
+   ArrowRight,
+   ArrowUpRight,
+   BrainCircuit,
+-  Check,
+   ChevronDown,
+-  Clock3,
+-  FileText,
+   Gauge,
+   MailCheck,
+   Network,
+   ScanLine,
+-  Users,
+   Workflow
+ } from "lucide-react";
+ import { AiCalculator } from "@/components/ai-calculator";
+@@ -20,9 +16,9 @@ import { ScrollObserver } from "@/components/scroll-observer";
+ 
+ export const homepageFaqs = [
+   {
+-    question: "Begin je met een audit, training of een bouwtraject?",
++    question: "Hoe beginnen we?",
+     answer:
+-      "Dat hangt af van waar je nu staat. We kunnen starten met een korte audit van je processen, samen met jou leren werken in een traject, of direct een eerste AI-systeem bouwen. Meestal kiezen we de kleinste stap waarmee je echte informatie krijgt."
++      "We bespreken je processen en doelen. Daarna bepalen we samen welk AI-systeem of welke integratie daarbij past en hoe we die bouwen en testen."
+   },
+   {
+     question: "Moet ik technisch zijn om met MagisData te werken?",
+@@ -44,11 +40,7 @@ export const homepageFaqs = [
+     answer:
+       "We beginnen met het werk dat vaak terugkomt en weinig onderscheidend is. Daarna rekenen we uren, waarde en risico door. De calculator op deze pagina geeft een eerste indicatie; een audit maakt het concreet voor jouw bedrijf."
+   },
+-  {
+-    question: "Kan ik ook leren om dit zelf te bouwen?",
+-    answer:
+-      "Ja. Naast bouwen voor bedrijven kan MagisData je helpen met een eigen second brain, skills en werkwijze. Zo houd je niet alleen een tool over, maar begrijp je hoe je hem verder laat groeien."
+-  }
++
+ ];
+ 
+ const systems = [
+@@ -81,24 +73,6 @@ const systems = [
+   }
+ ];
+ 
+-const skills = [
+-  {
+-    title: "Research skill",
+-    text: "Vraagt eerst door, zoekt bronnen en levert een compact overzicht met herkomst.",
+-    sample: "Onderzoek → bronnen → synthese → volgende vraag"
+-  },
+-  {
+-    title: "Proposal skill",
+-    text: "Zet een gesprek om in een voorstel dat past bij je manier van werken en schrijven.",
+-    sample: "Notities → scope → voorstel → conceptmail"
+-  },
+-  {
+-    title: "Review skill",
+-    text: "Controleert output op toon, logica en afspraken voordat jij hem gebruikt.",
+-    sample: "Output → controle → opmerkingen → klaar voor gebruik"
+-  }
+-];
+-
+ export function AiHomepage() {
+   return (
+     <main>
+@@ -114,15 +88,13 @@ export function AiHomepage() {
+         />
+         <div aria-hidden="true" className="center-hero-preview-overlay" />
+         <div className="center-hero-content reveal-up">
+-          <p className="eyebrow">AI-systemen voor ondernemers</p>
+-          <h1>Haal terugkerend werk uit je bedrijf met AI.</h1>
++          <h1>AI-systemen die werken voor jouw bedrijf.</h1>
+           <p>
+-            MagisData onderzoekt waar AI je tijd teruggeeft en bouwt systemen die e-mail,
+-            leads, rapportages en kenniswerk voor je voorbereiden. Jij houdt de regie.
++            Wij bouwen AI-systemen en koppelen ze aan je bestaande tools, zodat processen soepeler verlopen en je team meer gedaan krijgt.
+           </p>
+           <div className="center-hero-actions">
+             <Link className="button-primary" href="/contact">
+-              Plan een AI-scan <ArrowUpRight aria-hidden="true" size={17} />
++              Bespreek je werk <ArrowUpRight aria-hidden="true" size={17} />
+             </Link>
+             <a className="text-link" href="#rekenen">
+               Bereken je tijdwaarde <ArrowRight aria-hidden="true" size={17} />
+@@ -142,7 +114,7 @@ export function AiHomepage() {
+         <div className="container statement-grid" data-scroll-reveal>
+           <p className="section-kicker">Het uitgangspunt</p>
+           <div>
+-            <h2>AI moet niet naast je werk staan. Het moet erin zitten.</h2>
++            <h2>Van losse tools naar een systeem dat samenwerkt.</h2>
+             <p>
+               Een losse tool verandert weinig als je team daarna nog steeds alles moet kopiëren,
+               zoeken en controleren. Daarom kijken we naar de hele beweging: wat komt binnen,
+@@ -154,26 +126,26 @@ export function AiHomepage() {
+           </div>
+           <div className="statement-system-card" data-scroll-reveal aria-label="Voorbeeld van een AI-workflow">
+             <div className="statement-card-header">
+-              <span>AI in de workflow</span>
++              <span>Voorbeeld: een nieuwe aanvraag</span>
+               <small>01 — 03</small>
+             </div>
+             <div className="statement-flow">
+               <div className="statement-flow-step">
+                 <span>01</span>
+-                <div><strong>Komt binnen</strong><small>E-mail, lead of document</small></div>
++                <div><strong>Komt binnen</strong><small>Een klant vraagt een klus aan</small></div>
+               </div>
+               <div className="statement-flow-line" />
+               <div className="statement-flow-step">
+                 <span>02</span>
+-                <div><strong>AI bereidt voor</strong><small>Context, keuze en concept</small></div>
++                <div><strong>AI bereidt voor</strong><small>Gegevens en een conceptantwoord</small></div>
+               </div>
+               <div className="statement-flow-line" />
+               <div className="statement-flow-step">
+                 <span>03</span>
+-                <div><strong>Jij beslist</strong><small>Controle waar het telt</small></div>
++                <div><strong>Jij beslist</strong><small>Controleer en verstuur zelf</small></div>
+               </div>
+             </div>
+-            <div className="statement-card-footer"><span className="status-dot" /> Geen zwarte doos</div>
++            <div className="statement-card-footer"><span className="status-dot" /> Jij houdt de controle</div>
+           </div>
+         </div>
+       </section>
+@@ -192,8 +164,8 @@ export function AiHomepage() {
+               <h2>Handwerk eruit. Aandacht terug.</h2>
+             </div>
+             <p>
+-              Geen generieke chatbot met je logo erop. We bouwen een kleine, begrijpelijke
+-              route rond een probleem dat je nu al voelt.
++              Van een slimme workflow tot een compleet systeem: we verbinden AI met je
++              processen, informatie en bestaande software. Bijvoorbeeld:
+             </p>
+           </div>
+           <div className="systems-list">
+@@ -220,82 +192,6 @@ export function AiHomepage() {
+         </div>
+       </section>
+ 
+-      <section className="ai-section brain-section" id="second-brain">
+-        <div className="container brain-grid" data-scroll-reveal>
+-          <div className="brain-preview" aria-label="Voorbeeld van een second brain-interface">
+-            <div className="brain-window-bar"><span /><span /><span /><small>magisdata / second brain</small></div>
+-            <div className="brain-window-body">
+-              <div className="brain-sidebar">
+-                <span className="sidebar-active">Overzicht</span>
+-                <span>Projecten</span>
+-                <span>Skills</span>
+-                <span>Bronnen</span>
+-              </div>
+-              <div className="brain-content">
+-                <div className="brain-content-top">
+-                  <p className="system-label">Vandaag</p>
+-                  <span className="brain-date">07 / 08 / 2026</span>
+-                </div>
+-                <h3>Wat moet ik weten voor mijn volgende gesprek?</h3>
+-                <div className="brain-summary">
+-                  <div className="summary-line wide" /><div className="summary-line" /><div className="summary-line short" />
+-                </div>
+-                <div className="brain-tags"><span>3 bronnen</span><span>2 open punten</span><span>1 voorstel</span></div>
+-              </div>
+-            </div>
+-          </div>
+-          <div className="brain-copy">
+-            <p className="section-kicker">Je eigen second brain</p>
+-            <h2>Laat kennis niet verdwijnen in losse tabs.</h2>
+-            <p>
+-              Bouw een werkplek die je eigen context kent: je manier van schrijven, projecten,
+-              bronnen, afspraken en terugkerende beslissingen. Niet om meer informatie te bewaren,
+-              maar om sneller goed werk te leveren.
+-            </p>
+-            <div className="check-list">
+-              {[
+-                "Een eigen kennisstructuur die je kunt doorzoeken",
+-                "Skills met duidelijke instructies en kwaliteitschecks",
+-                "Een werkwijze die je zelf begrijpt en kunt uitbreiden"
+-              ].map((item) => <div key={item}><Check aria-hidden="true" size={17} /> {item}</div>)}
+-            </div>
+-            <Link className="text-link" href="/contact">
+-              Bespreek je eigen systeem <ArrowRight aria-hidden="true" size={17} />
+-            </Link>
+-          </div>
+-        </div>
+-      </section>
+-
+-      <section className="ai-section skills-section" id="skills">
+-        <div className="container">
+-          <div className="section-heading split-heading">
+-            <div>
+-              <p className="section-kicker">Skills en demo’s</p>
+-              <h2>Laat zien hoe het werkt.</h2>
+-            </div>
+-            <p>
+-              Een skill is een vaste manier van werken voor je AI. Open een voorbeeld en zie hoe
+-              we van een rommelige opdracht naar controleerbare output gaan.
+-            </p>
+-          </div>
+-          <div className="skills-grid" data-scroll-reveal>
+-            {skills.map((skill, index) => (
+-              <details className="skill-card" key={skill.title}>
+-                <summary>
+-                  <span className="skill-index">0{index + 1}</span>
+-                  <span><strong>{skill.title}</strong><small>{skill.text}</small></span>
+-                  <ChevronDown aria-hidden="true" size={18} />
+-                </summary>
+-                <div className="skill-demo">
+-                  <span className="demo-tag">workflow</span>
+-                  <code>{skill.sample}</code>
+-                </div>
+-              </details>
+-            ))}
+-          </div>
+-        </div>
+-      </section>
+-
+       <section className="ai-section process-section">
+         <div className="container">
+           <div className="section-heading">
+@@ -303,30 +199,9 @@ export function AiHomepage() {
+             <h2>Van eerste vraag naar iets dat draait.</h2>
+           </div>
+           <div className="process-grid" data-scroll-reveal>
+-            <article><span>01</span><ScanLine aria-hidden="true" size={22} /><h3>Audit</h3><p>We brengen terugkerend werk, tools en beslismomenten in kaart.</p></article>
+-            <article><span>02</span><Workflow aria-hidden="true" size={22} /><h3>Build</h3><p>We bouwen een kleine eerste route en testen die met echte input.</p></article>
+-            <article><span>03</span><BrainCircuit aria-hidden="true" size={22} /><h3>Enable</h3><p>Je team weet wat het systeem doet, waar controle zit en hoe het verder kan.</p></article>
+-          </div>
+-        </div>
+-      </section>
+-
+-      <section className="ai-section comparison-section" id="community">
+-        <div className="container comparison-grid" data-scroll-reveal>
+-          <div>
+-            <p className="section-kicker">Een andere route</p>
+-            <h2>Niet nog een cursus. Niet nog een losse zzp-oplossing.</h2>
+-            <p>
+-              Je kunt leren, laten bouwen of beide combineren. Het verschil zit in wat er na de
+-              eerste sessie overblijft: losse kennis of een systeem dat je dagelijks gebruikt.
+-            </p>
+-            <Link className="button-secondary" href="/contact">Vraag naar de passende route <ArrowUpRight aria-hidden="true" size={17} /></Link>
+-          </div>
+-          <div className="comparison-table" role="table" aria-label="Vergelijking van manieren om met AI te starten">
+-            <div className="comparison-head" role="row"><span role="columnheader">Route</span><span role="columnheader">Wat je overhoudt</span></div>
+-            <div className="comparison-row" role="row"><strong>Losse tools</strong><span>Een verzameling accounts en prompts.</span></div>
+-            <div className="comparison-row" role="row"><strong>Generieke cursus</strong><span>Kennis die je nog naar je eigen werk moet vertalen.</span></div>
+-            <div className="comparison-row is-highlight" role="row"><strong>MagisData</strong><span>Een audit, build of eigen systeem rond jouw processen.</span></div>
+-            <div className="comparison-row" role="row"><strong>Community + build</strong><span>Samen leren, delen en bouwen met een werkende basis.</span></div>
++            <article><span>01</span><ScanLine aria-hidden="true" size={22} /><h3>In kaart brengen</h3><p>We brengen terugkerend werk, tools en beslismomenten in kaart.</p></article>
++            <article><span>02</span><Workflow aria-hidden="true" size={22} /><h3>Bouwen en testen</h3><p>We bouwen het systeem, koppelen je tools en testen met echte input.</p></article>
++            <article><span>03</span><BrainCircuit aria-hidden="true" size={22} /><h3>Uitleg en overdracht</h3><p>Je team weet wat het systeem doet, waar controle zit en hoe het verder kan.</p></article>
+           </div>
+         </div>
+       </section>
+@@ -356,7 +231,7 @@ export function AiHomepage() {
+             <h2>Laat zien waar je bedrijf tijd laat liggen.</h2>
+             <p>In een korte brainstorm krijg je een nuchtere eerste richting. Geen verplicht plan, wel een concreet gesprek.</p>
+           </div>
+-          <Link className="button-primary" href="/contact">Plan een AI-scan <ArrowUpRight aria-hidden="true" size={17} /></Link>
++          <Link className="button-primary" href="/contact">Bespreek je werk <ArrowUpRight aria-hidden="true" size={17} /></Link>
+         </div>
+       </section>
+     </main>
+diff --git a/components/contact-form.tsx b/components/contact-form.tsx
+index 884466c..5cc3805 100644
+--- a/components/contact-form.tsx
++++ b/components/contact-form.tsx
+@@ -47,7 +47,7 @@ export function ContactForm() {
+   }
+ 
+   return (
+-    <form aria-labelledby="contact-form-title" className="mt-8 grid gap-4" onSubmit={handleSubmit}>
++    <form aria-label="Contactformulier" className="mt-8 grid gap-4" onSubmit={handleSubmit}>
+       <div className="grid gap-4 md:grid-cols-2">
+         <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-name">
+           Naam
+@@ -65,12 +65,11 @@ export function ContactForm() {
+       <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-subject">
+         Waar wil je vooral beweging in?
+         <select className="focus-ring rounded-xl border border-line bg-cream/50 px-4 py-3 text-sm font-medium text-ink" id="contact-subject" name="onderwerp">
+-          <option>Nieuwe website of herbouw</option>
+-          <option>Website onderhoud</option>
+-          <option>SEO, GEO of AEO vindbaarheid</option>
+-          <option>Online marketing en meetbasis</option>
+           <option>AI en automatisering</option>
+-          <option>Strategische richting</option>
++          <option>AI-systemen en integraties</option>
++          <option>Aanvragen en opvolging</option>
++          <option>E-mail en administratie</option>
++          <option>Anders</option>
+         </select>
+       </label>
+       <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-question">
+@@ -83,7 +82,7 @@ export function ContactForm() {
+         </p>
+       ) : null}
+       <button className="focus-ring inline-flex items-center justify-center rounded-xl bg-orange px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-orange-dark disabled:cursor-wait disabled:opacity-70" data-track-cta="contact-form" disabled={state === "submitting"} type="submit">
+-        {state === "submitting" ? "Bezig met versturen..." : "Vraag websiteplan aan"}
++        {state === "submitting" ? "Bezig met versturen..." : "Verstuur je vraag"}
+         {state !== "submitting" ? <ArrowRight className="ml-2 h-4 w-4" /> : null}
+       </button>
+       <TrustProofRow compact />
+diff --git a/components/landing-route-page.tsx b/components/landing-route-page.tsx
+index 81f26b6..8c73ede 100644
+--- a/components/landing-route-page.tsx
++++ b/components/landing-route-page.tsx
+@@ -1,5 +1,6 @@
+ import type { Metadata } from "next";
+ import { notFound } from "next/navigation";
++import Link from "next/link";
+ import { ContentPage } from "@/components/content-page";
+ import { getLandingPage } from "@/content/landing-pages";
+ import { metadataForPath } from "@/content/seo";
+@@ -16,6 +17,9 @@ export function landingRouteMetadata(slug: string): Metadata {
+     return {};
+   }
+ 
++  if (page.kind !== "legal" && page.kind !== "thanks") {
++    return { title: "MagisData | Praktische AI voor ondernemers", description: "Ontdek hoe MagisData helpt met AI-workflows voor terugkerend werk.", robots: { index: false, follow: true } };
++  }
+   return metadataForPath(`/${page.slug}`);
+ }
+ 
+@@ -26,12 +30,9 @@ export function LandingRoutePage({ slug }: LandingRoutePageProps) {
+     notFound();
+   }
+ 
+-  const icon =
+-    page.kind === "location"
+-      ? pageIcons.globe
+-      : page.kind === "legal" || page.kind === "thanks"
+-        ? pageIcons.default
+-        : pageIcons["web-development"];
++  if (page.kind !== "legal" && page.kind !== "thanks") return <LegacyServicePage />;
++
++  const icon = pageIcons.default;
+ 
+   return (
+     <ContentPage
+@@ -50,3 +51,20 @@ export function LandingRoutePage({ slug }: LandingRoutePageProps) {
+     />
+   );
+ }
++
++export function LegacyServicePage() {
++  return (
++      <main>
++        <section className="bg-blue-soft py-20 md:py-28">
++          <div className="container max-w-4xl">
++            <h1 className="text-4xl font-medium tracking-tight text-navy md:text-5xl">MagisData helpt ondernemers met praktische AI</h1>
++            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">Je bent op een pagina over ons eerdere website- en SEO-aanbod. Tegenwoordig richten we ons op AI-workflows voor terugkerend werk, zoals het voorbereiden van aanvragen en antwoorden.</p>
++            <div className="mt-8 flex flex-wrap gap-4">
++              <Link className="button-primary" href="/diensten">Bekijk onze aanpak</Link>
++              <Link className="text-link" href="/contact">Stel een vraag</Link>
++            </div>
++          </div>
++        </section>
++      </main>
++    );
++}
+diff --git a/components/site-footer.tsx b/components/site-footer.tsx
+index 196df57..4fe669e 100644
+--- a/components/site-footer.tsx
++++ b/components/site-footer.tsx
+@@ -21,7 +21,7 @@ export function SiteFooter() {
+             MagisData bouwt AI-systemen die terugkerend werk uit je bedrijf halen en je team meer ruimte geven voor goed werk.
+           </p>
+           <Link className="focus-ring mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue hover:text-orange-dark" href="/contact">
+-            Plan een AI-scan <ArrowUpRight aria-hidden="true" size={15} />
++            Bespreek je werk <ArrowUpRight aria-hidden="true" size={15} />
+           </Link>
+         </div>
+ 
+diff --git a/components/site-header.tsx b/components/site-header.tsx
+index ce647a9..fcdff1f 100644
+--- a/components/site-header.tsx
++++ b/components/site-header.tsx
+@@ -26,7 +26,7 @@ export function SiteHeader() {
+         <div className="hidden items-center gap-4 lg:flex">
+           <span className="hidden text-xs text-soft xl:inline">AI begint met een goed gesprek</span>
+           <Link className="focus-ring inline-flex items-center gap-2 bg-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-dark" href="/contact">
+-            Plan een AI-scan
++            Bespreek je werk
+           </Link>
+         </div>
+ 
+@@ -43,7 +43,7 @@ export function SiteHeader() {
+                 </Link>
+               ))}
+               <Link className="focus-ring mt-2 bg-blue px-4 py-3 text-center text-sm font-bold text-white" href="/contact">
+-                Plan een AI-scan
++                Bespreek je werk
+               </Link>
+             </div>
+           </div>
+diff --git a/components/trust-proof-row.tsx b/components/trust-proof-row.tsx
+index 6dc27a1..e36649b 100644
+--- a/components/trust-proof-row.tsx
++++ b/components/trust-proof-row.tsx
+@@ -2,10 +2,10 @@ import { CheckCircle2 } from "lucide-react";
+ import { cn } from "@/lib/utils";
+ 
+ const trustProofItems = [
+-  "Gratis demo vooraf",
++  "Menselijke controle",
+   "Geen verplichting, wel richting",
+   "Direct contact met Daniël",
+-  "Portfolio met ontwerpkeuzes"
++  "Een aanpak rond jouw werk"
+ ];
+ 
+ type TrustProofRowProps = {
+diff --git a/content/seo.ts b/content/seo.ts
+index 923f713..d505b46 100644
+--- a/content/seo.ts
++++ b/content/seo.ts
+@@ -22,7 +22,7 @@ export type SeoRoute = {
+ const coreSeoRoutes: SeoRoute[] = [
+   {
+     path: "/",
+-    title: "Websites en SEO voor lokale dienstverleners | MagisData",
++    title: "AI-systemen voor lokale ondernemers | MagisData",
+     description: "MagisData bouwt snelle websites en SEO-structuur voor lokale dienstverleners die beter gevonden willen worden en meer aanvragen willen krijgen.",
+     keywords: ["website laten maken", "SEO bureau", "lokale SEO", "dienstverleners", "AI vindbaarheid", "AEO optimalisatie", "GEO optimalisatie"],
+     priority: 1,
+@@ -85,8 +85,8 @@ const coreSeoRoutes: SeoRoute[] = [
+   },
+   {
+     path: "/over-ons",
+-    title: "Over MagisData | Strategische websites en vindbaarheid",
+-    description: "Leer hoe MagisData websites behandelt als digitale infrastructuur voor autoriteit, SEO, GEO, AEO en conversie.",
++    title: "Over MagisData | Praktische AI voor ondernemers",
++    description: "Leer hoe MagisData AI-workflows bouwt met ruimte voor menselijke controle.",
+     keywords: ["MagisData", "webbureau", "strategisch webbureau", "SEO bureau Nederland", "GEO bureau"],
+     priority: 0.65,
+     changeFrequency: "monthly",
+@@ -94,8 +94,8 @@ const coreSeoRoutes: SeoRoute[] = [
+   },
+   {
+     path: "/contact",
+-    title: "Contact met MagisData | Vraag gratis websiteplan aan",
+-    description: "Neem contact op met MagisData voor een gratis eerste richting over je website, SEO, GEO, AEO, AI-vindbaarheid of online groei.",
++    title: "Contact met MagisData | Bespreek je AI-vraag",
++    description: "Neem contact op over terugkerend werk, aanvragen en praktische AI-systemen voor je bedrijf.",
+     keywords: ["contact MagisData", "website plan", "gratis website advies", "website laten maken", "website scan"],
+     priority: 0.8,
+     changeFrequency: "monthly",
+@@ -165,7 +165,7 @@ export const seoRoutes: SeoRoute[] = [
+     priority: page.kind === "legal" || page.kind === "thanks" ? 0.35 : page.kind === "location" ? 0.72 : 0.78,
+     changeFrequency: "monthly" as const,
+     lastModified: page.dateModified ?? lastModified,
+-    indexable: page.kind !== "thanks"
++    indexable: page.kind === "legal"
+   })),
+   ...articles.map((article) => ({
+     path: `/inzichten/${article.slug}`,
+@@ -179,7 +179,7 @@ export const seoRoutes: SeoRoute[] = [
+   }))
+ ];
+ 
+-export const sitemapRoutes = seoRoutes.filter((route) => route.indexable !== false);
++export const sitemapRoutes = seoRoutes.filter((route) => route.indexable !== false && !["/roi-calculator", "/webontwikkeling", "/seo-diensten", "/geo-optimalisatie", "/strategisch-advies", "/aeo-optimalisatie"].includes(route.path));
+ 
+ export function getSeoRoute(path: string) {
+   return seoRoutes.find((route) => route.path === path);
